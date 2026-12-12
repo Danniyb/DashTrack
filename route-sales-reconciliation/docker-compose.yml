@@ -1,0 +1,23 @@
+# Development database for the Route Sales and Cash Reconciliation System (MariaDB 11).
+# Also creates the separate route_sales_test database that `npm test` wipes and reseeds.
+name: route-sales
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: route_sales
+      MARIADB_USER: route_sales
+      MARIADB_PASSWORD: route_sales
+      MARIADB_ROOT_PASSWORD: root
+      TZ: UTC
+    ports: ["3306:3306"]
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  dbdata:

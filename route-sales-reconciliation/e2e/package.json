@@ -1,0 +1,7 @@
+{
+  "name": "route-sales-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": { "pass": "node browser-pass.mjs" },
+  "dependencies": { "playwright": "^1.66.0" }
+}
