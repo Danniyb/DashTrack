@@ -1,0 +1,7 @@
+{
+  "name": "dashtrack-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": { "pass": "node browser-pass.mjs" },
+  "dependencies": { "@sparticuz/chromium": "*", "puppeteer-core": "*" }
+}

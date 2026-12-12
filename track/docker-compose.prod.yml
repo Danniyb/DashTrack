@@ -1,0 +1,54 @@
+# Production stack: MariaDB + API + Caddy (static PWA, reverse proxy, automatic HTTPS).
+#   cp .env.prod.example .env.prod   # then edit it
+#   docker compose --env-file .env.prod -f docker-compose.prod.yml up -d --build
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: dashtrack
+      MARIADB_USER: dashtrack
+      MARIADB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set DB_ROOT_PASSWORD}
+      TZ: UTC
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_USER: dashtrack
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: dashtrack
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      EXPENSE_FLAG_THRESHOLD: ${EXPENSE_FLAG_THRESHOLD:-1000}
+      APP_TIMEZONE: ${APP_TIMEZONE:-Africa/Addis_Ababa}
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  dbdata:
+  caddy_data:
+  caddy_config:

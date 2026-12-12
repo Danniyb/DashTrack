@@ -1,0 +1,15 @@
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: dashtrack
+      MARIADB_USER: dashtrack
+      MARIADB_PASSWORD: dashtrack
+      MARIADB_ROOT_PASSWORD: root
+      TZ: UTC
+    ports: ["3306:3306"]
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+volumes:
+  dbdata:

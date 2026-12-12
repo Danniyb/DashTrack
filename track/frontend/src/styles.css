@@ -1,0 +1,49 @@
+:root {
+  --bg: #f2f4f3; --surface: #fff; --ink: #14201c; --muted: #5d6b65; --line: #d9dfdc;
+  --amber: #b97813; --amber-soft: #f6e8c9; --ok: #1f7a4d; --ok-soft: #dcefe5; --bad: #b3382c; --bad-soft: #f6dcd8; --warn-soft: #f6e8c9;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f1613; --surface: #18221e; --ink: #e8eeeb; --muted: #94a39c; --line: #2b3832; --amber: #e0a03a; --amber-soft: #3a2d12; --ok: #5cc890; --ok-soft: #153324; --bad: #ef7d70; --bad-soft: #3b1b17; --warn-soft: #3a2d12; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); line-height: 1.45; font-variant-numeric: tabular-nums; }
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+h1 { font-size: 1.35rem; } h2 { font-size: 1.05rem; } h3 { font-size: .95rem; }
+a { color: inherit; }
+.shell { max-width: 960px; margin: 0 auto; padding: 0 12px 48px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; flex-wrap: wrap; }
+.brand { font-weight: 800; letter-spacing: -.02em; font-size: 1.2rem; }
+.brand b { color: var(--amber); }
+nav.tabs { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+nav.tabs a { padding: 8px 12px; border-radius: 8px; text-decoration: none; color: var(--muted); white-space: nowrap; font-weight: 600; }
+nav.tabs a.active { background: var(--ink); color: var(--bg); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+.card > header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+label { display: block; font-size: .85rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+input, select, button, textarea { font: inherit; }
+input, select, textarea { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); min-height: 44px; }
+input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--amber); outline-offset: 1px; }
+button { padding: 10px 16px; min-height: 44px; border-radius: 8px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); font-weight: 700; cursor: pointer; }
+button.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+button.amber { background: var(--amber); border-color: var(--amber); color: #fff; }
+button.small { min-height: 34px; padding: 4px 10px; font-size: .85rem; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; } .row > * { flex: 1 1 140px; }
+.stack > * + * { margin-top: 10px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+td.num, th.num { text-align: right; }
+.scroll { overflow-x: auto; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: .78rem; font-weight: 700; background: var(--line); }
+.badge.ok { background: var(--ok-soft); color: var(--ok); } .badge.bad { background: var(--bad-soft); color: var(--bad); } .badge.warn { background: var(--warn-soft); color: var(--amber); }
+.msg { padding: 8px 10px; border-radius: 8px; margin: 8px 0 0; font-size: .9rem; }
+.msg.error { background: var(--bad-soft); color: var(--bad); } .msg.ok { background: var(--ok-soft); color: var(--ok); }
+.banner { background: var(--amber-soft); border: 1px solid var(--amber); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+.muted { color: var(--muted); font-size: .9rem; }
+.big { font-size: 1.6rem; font-weight: 800; }
+.check { border-left: 5px solid var(--line); padding-left: 12px; } .check.ok { border-color: var(--ok); } .check.bad { border-color: var(--bad); }
+.login { max-width: 360px; margin: 12vh auto 0; padding: 0 12px; }
+.clickable { cursor: pointer; } .clickable:hover td { background: var(--bg); }
